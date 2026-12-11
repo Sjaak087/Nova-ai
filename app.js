@@ -19,23 +19,24 @@ function toon(tekst, wie = "nova") {
 const modellen = webllm.prebuiltAppConfig.model_list
   .map(m => m.model_id)
   .filter(id => /Qwen|Llama-3/.test(id))
-  .sort((a, b) => b.includes("Coder") - a.includes("Coder"));
+  .sort((a, b) => b.startsWith("Qwen2.5-1.5B") - a.startsWith("Qwen2.5-1.5B"));
 for (const id of modellen) $("model").add(new Option(id, id));
 
 $("laad").onclick = async () => {
   if (!navigator.gpu) return ($("status").textContent = "Deze browser ondersteunt geen WebGPU. Probeer een recente Chrome of Edge.");
   $("laad").disabled = true;
   $("stuur").disabled = true;
+  engine = undefined;
   try {
     engine = await webllm.CreateMLCEngine($("model").value, {
       initProgressCallback: p => ($("status").textContent = p.text),
     });
     $("status").textContent = "Klaar!";
-    $("stuur").disabled = false;
   } catch (e) {
     $("status").textContent = "Laden mislukt (probeer een kleiner model): " + e.message;
   }
   $("laad").disabled = false;
+  $("stuur").disabled = false;
 };
 
 async function leesLink(url) {
@@ -64,7 +65,11 @@ async function leer(vraag) {
 
 async function stuur() {
   const vraag = $("invoer").value.trim();
-  if (!vraag || !engine || bezig) return;
+  if (!vraag || bezig) return;
+  if (!engine && !vraag.startsWith("/onthoud ")) {
+    await $("laad").onclick();
+    if (!engine) return;
+  }
   $("invoer").value = "";
   toon(vraag, "jij");
   if (vraag.startsWith("/onthoud ")) {

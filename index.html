@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nova</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,8 +19,9 @@
 <main id="chat"></main>
 <footer>
   <textarea id="invoer" rows="3" placeholder="Vraag iets, plak een link, /zoek onderwerp of /onthoud iets"></textarea>
-  <button id="stuur" disabled>Stuur</button>
+  <button id="stuur">Stuur</button>
 </footer>
+<script>addEventListener("error",e=>{document.getElementById("status").textContent="Fout bij laden: "+(e.message||"bestand "+(e.target.src||e.target.href)+" niet gevonden")},true)</script>
 <script type="module" src="app.js"></script>
 </body>
 </html>

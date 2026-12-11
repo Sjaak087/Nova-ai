@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <b>Nova</b>
+  <select id="model"></select>
+  <button id="laad">Laad model</button>
+  <button id="geheugen">Geheugen</button>
+  <button id="wis">Wis geheugen</button>
+</header>
+<div id="status">Kies een model en klik op Laad model.</div>
+<main id="chat"></main>
+<footer>
+  <textarea id="invoer" rows="3" placeholder="Vraag iets, plak een link, /zoek onderwerp of /onthoud iets"></textarea>
+  <button id="stuur" disabled>Stuur</button>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

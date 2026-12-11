@@ -144,7 +144,8 @@ def main():
         berichten.append({"role": "user", "content": vraag})
         while True:
             antwoord = chat(model=MODEL, messages=berichten, tools=list(TOOLS.values()),
-                            options={"num_ctx": 16384}).message
+                            think=False, keep_alive="1h",
+                            options={"num_ctx": 8192}).message
             berichten.append(antwoord)
             if not antwoord.tool_calls:
                 print(f"\nNova: {antwoord.content}")
